@@ -55,8 +55,8 @@
 
     <script>
     function formv() {
-        var alluser = ["nour", "hassan", "nada"];
-        var allnid = ["12345678901111", "12345678902222", "12345678903333"];
+        var alluser = ["nour", "hassan", "nada","hussien", "habiba", "hasssan"];
+        var allnid = ["12345", "54321", "98765","99999", "11111", "22222"];
 
         var user = form1.username.value;
         var nid = form1.nid.value;
@@ -73,15 +73,18 @@
         }
 
         for (var i = 0; i < alluser.length; i++) {
-            if (user == alluser[i]) {
-                userFound = true;
-                if (nid == allnid[i]) {
-                    document.getElementById("successMsg").innerHTML = "تم التحقق بنجاح";
-                } else {
-                    document.getElementById("nidError").innerHTML = "الرقم القومي غير صحيح";
-                }
-            }
+    if (user == alluser[i]) {
+        userFound = true;
+        if (nid == allnid[i]) {
+            document.getElementById("successMsg").innerHTML = "تم التحقق بنجاح";
+            setTimeout(function () {
+                location.href = "services.html";
+            }, 1000);
+        } else {
+            document.getElementById("nidError").innerHTML = "الرقم القومي غير صحيح";
         }
+    }
+}
 
         if (!userFound) {
             document.getElementById("userError").innerHTML = "الاسم غير موجود";
