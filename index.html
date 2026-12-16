@@ -4,9 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>مستشفى الوقاية</title>
-
     <link rel="stylesheet" href="appointments.css">
 </head>
 
@@ -27,54 +25,69 @@
         </section>
 
         <section class="verify-card">
-
             <h2>بيانات المريض</h2>
 
-            <form id="verifyForm" novalidate>
-
+            <form name="form1">
                 <div class="form-group">
-                    <label for="name">الاسم</label>
-                    <input
-                        type="text"
-                        id="name"
-                        autocomplete="name"
-                        placeholder="اكتب اسمك"
-                        required
-                    >
+                    <label>الاسم</label>
+                    <input type="text" name="username" placeholder="اكتب اسمك">
+                    <div id="userError" style="color: red"></div>
                 </div>
 
                 <div class="form-group">
-                    <label for="nid">الرقم القومي</label>
-                    <input
-                        type="text"
-                        id="nid"
-                        inputmode="numeric"
-                        autocomplete="off"
-                        placeholder="اكتب الرقم القومي"
-                        required
-                    >
+                    <label>الرقم القومي</label>
+                    <input type="text" name="nid" placeholder="اكتب الرقم القومي">
+                    <div id="nidError" style="color: red"></div>
                 </div>
-
-                <p class="form-error" id="message" hidden></p>
-                <p class="form-success" id="successMessage" hidden></p>
 
                 <div class="buttons verify-buttons">
-                    <button type="submit" class="confirm-btn">
-                        تحقق
-                    </button>
+                    <input type="submit" class="confirm-btn" value="تحقق" onclick="formv(); return false;">
                 </div>
 
+                <div id="successMsg" style="color: green"></div>
             </form>
-
         </section>
-
     </main>
 
     <footer class="site-footer">
         © مستشفى الوقاية
     </footer>
 
-    <script src="appointments.js"></script>
+    <script>
+    function formv() {
+        var alluser = ["nour", "hassan", "nada"];
+        var allnid = ["12345678901111", "12345678902222", "12345678903333"];
+
+        var user = form1.username.value;
+        var nid = form1.nid.value;
+        var userFound = false;
+
+        // امسح الرسائل القديمة
+        document.getElementById("userError").innerHTML = "";
+        document.getElementById("nidError").innerHTML = "";
+        document.getElementById("successMsg").innerHTML = "";
+
+        if (user == "") {
+            document.getElementById("userError").innerHTML = "من فضلك اكتب اسمك";
+            return;
+        }
+
+        for (var i = 0; i < alluser.length; i++) {
+            if (user == alluser[i]) {
+                userFound = true;
+                if (nid == allnid[i]) {
+                    document.getElementById("successMsg").innerHTML = "تم التحقق بنجاح";
+                } else {
+                    document.getElementById("nidError").innerHTML = "الرقم القومي غير صحيح";
+                }
+            }
+        }
+
+        if (!userFound) {
+            document.getElementById("userError").innerHTML = "الاسم غير موجود";
+        }
+    }
+    </script>
 
 </body>
 
